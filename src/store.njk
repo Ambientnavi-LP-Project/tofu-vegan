@@ -65,7 +65,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "openingHours": "Mo-Su 11:00-23:00",
   "priceRange": "¥¥",
   "acceptsReservations": true,
-  "url": "{{ store.tablecheck_url }}",
+  {% if store.tablecheck_url %}"url": "{{ store.tablecheck_url }}",{% endif %}
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "{{ store.rating }}",
@@ -443,10 +443,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button type="button" data-lang="JA">日</button>
       <button type="button" data-lang="ZH">中</button>
     </div>
+    {% if store.tablecheck_url %}
     <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-reserve" data-ga-event="reserve_click">
       <span class="material-icons">event_seat</span>
       Reserve
     </a>
+    {% else %}
+    <a href="tel:{{ store.tel_raw }}" class="btn-reserve" data-ga-event="tel_click">
+      <span class="material-icons">call</span>
+      Call
+    </a>
+    {% endif %}
   </div>
 </header>
 
@@ -481,13 +488,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="hero-cta">
+      {% if store.tablecheck_url %}
       <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-primary" data-ga-event="reserve_click">
         <span class="material-icons" style="font-size:18px">event_seat</span>
         Reserve a Table
       </a>
+      {% endif %}
       <a href="tel:{{ store.tel_raw }}" class="btn-secondary" data-ga-event="tel_click">
         <span class="material-icons" style="font-size:16px">phone</span>
-        Call Instead
+        {% if store.tablecheck_url %}Call Instead{% else %}Call to Reserve{% endif %}
       </a>
     </div>
 
@@ -727,8 +736,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="store-item">
         <span class="material-icons">event_seat</span>
         <div class="store-item-content">
-          <dt>Online Reservation</dt>
-          <dd><a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" data-ga-event="reserve_click">Book on TableCheck →</a></dd>
+          <dt>{% if store.tablecheck_url %}Online Reservation{% else %}Reservation{% endif %}</dt>
+          <dd>{% if store.tablecheck_url %}<a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" data-ga-event="reserve_click">Book on TableCheck →</a>{% else %}<a href="tel:{{ store.tel_raw }}" data-ga-event="tel_click">Call to reserve →</a>{% endif %}</dd>
         </div>
       </div>
 
@@ -864,10 +873,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       With only {{ store.seats }} seats, our tables can fill quickly — especially in the evening. Please call ahead and we'll hold your table for you.
     </p>
     <div class="cta-buttons">
+      {% if store.tablecheck_url %}
       <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-cream" data-ga-event="reserve_click">
         <span class="material-icons" style="font-size:18px">event_seat</span>
         Reserve a Table
       </a>
+      {% endif %}
       <a href="tel:{{ store.tel_raw }}" class="btn-outline" data-ga-event="tel_click">
         <span class="material-icons" style="font-size:18px">phone</span>
         Or Call Us
@@ -885,10 +896,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="live-dot"></span>
     <span><strong id="viewersCount">7</strong> people viewing now</span>
   </div>
+  {% if store.tablecheck_url %}
   <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="floating-reserve" aria-label="Reserve a table on TableCheck" data-ga-event="reserve_click">
     <span class="material-icons">event_seat</span>
     <span class="label">Reserve<br>Table</span>
   </a>
+  {% else %}
+  <a href="tel:{{ store.tel_raw }}" class="floating-reserve" aria-label="Call to reserve" data-ga-event="tel_click">
+    <span class="material-icons">call</span>
+    <span class="label">Call to<br>Reserve</span>
+  </a>
+  {% endif %}
 </div>
 
 <nav class="mobile-bar" aria-label="Quick actions">
@@ -900,10 +918,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="material-icons">map</span>
     <span>Map</span>
   </a>
+  {% if store.tablecheck_url %}
   <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="reserve" data-ga-event="reserve_click">
     <span class="material-icons">event_seat</span>
     <span>Reserve</span>
   </a>
+  {% endif %}
 </nav>
 
 <script>
