@@ -444,12 +444,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button type="button" data-lang="ZH">中</button>
     </div>
     {% if store.tablecheck_url %}
-    <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-reserve" data-ga-event="reserve_click">
+    <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-reserve" data-ga-event="reserve_click" data-ga-location="header">
       <span class="material-icons">event_seat</span>
       Reserve
     </a>
     {% else %}
-    <a href="tel:{{ store.tel_raw }}" class="btn-reserve" data-ga-event="tel_click">
+    <a href="tel:{{ store.tel_raw }}" class="btn-reserve" data-ga-event="tel_click" data-ga-location="header">
       <span class="material-icons">call</span>
       Call
     </a>
@@ -457,7 +457,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<section class="hero">
+<section data-section="hero" class="hero">
   <div class="hero-calligraphy" aria-hidden="true">豆腐</div>
 
   <div class="hero-content">
@@ -489,12 +489,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="hero-cta">
       {% if store.tablecheck_url %}
-      <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-primary" data-ga-event="reserve_click">
+      <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-primary" data-ga-event="reserve_click" data-ga-location="hero">
         <span class="material-icons" style="font-size:18px">event_seat</span>
         Reserve a Table
       </a>
       {% endif %}
-      <a href="tel:{{ store.tel_raw }}" class="btn-secondary" data-ga-event="tel_click">
+      <a href="tel:{{ store.tel_raw }}" class="btn-secondary" data-ga-event="tel_click" data-ga-location="hero">
         <span class="material-icons" style="font-size:16px">phone</span>
         {% if store.tablecheck_url %}Call Instead{% else %}Call to Reserve{% endif %}
       </a>
@@ -535,7 +535,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="tofu-intro">
+<section data-section="tofu-intro" class="tofu-intro">
   <div class="tofu-intro-inner">
     <div class="tofu-intro-header reveal">
       <span class="tofu-intro-question">what is tofu? ✦</span>
@@ -580,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="menu">
+<section data-section="menu" class="menu">
   <div class="menu-inner">
     <div class="menu-header reveal">
       <span class="section-label">The Menu</span>
@@ -648,7 +648,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="reviews">
+<section data-section="reviews" class="reviews">
   <div class="reviews-inner">
     <div class="reviews-header reveal">
       <span class="section-label">Guest Voices</span>
@@ -716,7 +716,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="store" id="reserve">
+<section data-section="visit" class="store" id="reserve">
   <div class="store-inner">
     <div class="store-header reveal">
       <span class="section-label">Visit Us</span>
@@ -737,7 +737,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="material-icons">event_seat</span>
         <div class="store-item-content">
           <dt>{% if store.tablecheck_url %}Online Reservation{% else %}Reservation{% endif %}</dt>
-          <dd>{% if store.tablecheck_url %}<a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" data-ga-event="reserve_click">Book on TableCheck →</a>{% else %}<a href="tel:{{ store.tel_raw }}" data-ga-event="tel_click">Call to reserve →</a>{% endif %}</dd>
+          <dd>{% if store.tablecheck_url %}<a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" data-ga-event="reserve_click" data-ga-location="visit">Book on TableCheck →</a>{% else %}<a href="tel:{{ store.tel_raw }}" data-ga-event="tel_click" data-ga-location="visit">Call to reserve →</a>{% endif %}</dd>
         </div>
       </div>
 
@@ -745,7 +745,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="material-icons">phone</span>
         <div class="store-item-content">
           <dt>Phone — Reservations welcome</dt>
-          <dd><a href="tel:{{ store.tel_raw }}" data-ga-event="tel_click">{{ store.tel_display }}</a></dd>
+          <dd><a href="tel:{{ store.tel_raw }}" data-ga-event="tel_click" data-ga-location="visit">{{ store.tel_display }}</a></dd>
         </div>
       </div>
 
@@ -762,7 +762,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="store-item-content">
           <dt>Address · 住所</dt>
           <dd>
-            <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click">
+            <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click" data-ga-location="visit">
               {{ store.address_en }} {{ store.address_postal }}
             </a>
           </dd>
@@ -828,7 +828,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="map-section">
+<section data-section="map" class="map-section">
   <div class="map-inner">
     <div class="map-frame reveal">
       <iframe
@@ -840,11 +840,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="map-actions">
-      <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click">
+      <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click" data-ga-location="map">
         <span class="material-icons">open_in_new</span>
         Open in Google Maps
       </a>
-      <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click">
+      <a href="{{ store.maps_link }}" target="_blank" rel="noopener" data-ga-event="map_click" data-ga-location="map">
         <span class="material-icons">directions</span>
         Get Directions
       </a>
@@ -852,14 +852,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="banner">
+<section data-section="banner" class="banner">
   <img src="/tofu-image/tofu6.png" alt="The signature tofu burger - profile view" loading="lazy">
   <div class="banner-overlay">
     <div class="banner-en">One bite. You won't forget it.</div>
   </div>
 </section>
 
-<section class="final-cta">
+<section data-section="final-cta" class="final-cta">
   <div class="final-cta-inner">
     <span class="eyebrow">don't give up the burger you love ✦</span>
     <h2>Come <em>taste</em> what Tokyo<br>is talking about.</h2>
@@ -874,12 +874,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
     <div class="cta-buttons">
       {% if store.tablecheck_url %}
-      <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-cream" data-ga-event="reserve_click">
+      <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="btn-cream" data-ga-event="reserve_click" data-ga-location="final-cta">
         <span class="material-icons" style="font-size:18px">event_seat</span>
         Reserve a Table
       </a>
       {% endif %}
-      <a href="tel:{{ store.tel_raw }}" class="btn-outline" data-ga-event="tel_click">
+      <a href="tel:{{ store.tel_raw }}" class="btn-outline" data-ga-event="tel_click" data-ga-location="final-cta">
         <span class="material-icons" style="font-size:18px">phone</span>
         Or Call Us
       </a>
@@ -887,7 +887,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<footer class="footer">
+<footer data-section="footer" class="footer">
   © {{ store.name_short }} · Tokyo, Japan
 </footer>
 
@@ -897,12 +897,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span><strong id="viewersCount">7</strong> people viewing now</span>
   </div>
   {% if store.tablecheck_url %}
-  <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="floating-reserve" aria-label="Reserve a table on TableCheck" data-ga-event="reserve_click">
+  <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="floating-reserve" aria-label="Reserve a table on TableCheck" data-ga-event="reserve_click" data-ga-location="float_cta">
     <span class="material-icons">event_seat</span>
     <span class="label">Reserve<br>Table</span>
   </a>
   {% else %}
-  <a href="tel:{{ store.tel_raw }}" class="floating-reserve" aria-label="Call to reserve" data-ga-event="tel_click">
+  <a href="tel:{{ store.tel_raw }}" class="floating-reserve" aria-label="Call to reserve" data-ga-event="tel_click" data-ga-location="float_cta">
     <span class="material-icons">call</span>
     <span class="label">Call to<br>Reserve</span>
   </a>
@@ -910,16 +910,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <nav class="mobile-bar" aria-label="Quick actions">
-  <a href="tel:{{ store.tel_raw }}" class="tel" data-ga-event="tel_click">
+  <a href="tel:{{ store.tel_raw }}" class="tel" data-ga-event="tel_click" data-ga-location="float_cta">
     <span class="material-icons">phone</span>
     <span>Call</span>
   </a>
-  <a href="{{ store.maps_link }}" target="_blank" rel="noopener" class="map" data-ga-event="map_click">
+  <a href="{{ store.maps_link }}" target="_blank" rel="noopener" class="map" data-ga-event="map_click" data-ga-location="float_cta">
     <span class="material-icons">map</span>
     <span>Map</span>
   </a>
   {% if store.tablecheck_url %}
-  <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="reserve" data-ga-event="reserve_click">
+  <a href="{{ store.tablecheck_url }}" target="_blank" rel="noopener" class="reserve" data-ga-event="reserve_click" data-ga-location="float_cta">
     <span class="material-icons">event_seat</span>
     <span>Reserve</span>
   </a>
@@ -1023,6 +1023,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       channel: 'default'
     });
   }, true);
+})();
+</script>
+<script>
+/* === セクション到達計測（どこまで読まれたか）===
+   data-section を持つ要素が画面に入ったら、1ページ表示につき1回だけ送る。
+   - GA4: dataLayer に event "section_view" / event_label=セクション名
+     （店舗・業態などは head で dataLayer に積んだ値が GTM 側でそのまま使われる）
+   - Clarity: カスタムイベント "section_<名前>"（録画・ヒートマップの絞り込み用） */
+(function () {
+  function init() {
+    if (!('IntersectionObserver' in window)) return;
+    window.dataLayer = window.dataLayer || [];
+    var seen = {};
+    function onSeen(entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var name = en.target.getAttribute('data-section');
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        if (en.target._secObs) en.target._secObs.unobserve(en.target);
+        window.dataLayer.push({ event: 'section_view', event_label: name });
+        if (typeof window.clarity === 'function') { try { window.clarity('event', 'section_' + name); } catch (e) {} }
+      });
+    }
+    /* 通常セクション：上端が画面の上70%に入った時点で到達（縦長セクションでも発火する） */
+    var io = new IntersectionObserver(onSeen, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
+    /* フッター：ページ最下部で上70%まで上がらないため、少しでも見えたら到達 */
+    var ioEnd = new IntersectionObserver(onSeen, { threshold: 0 });
+    document.querySelectorAll('[data-section]').forEach(function (el) {
+      if (el.tagName === 'FOOTER') { el._secObs = ioEnd; ioEnd.observe(el); }
+      else if (el.offsetParent !== null || getComputedStyle(el).position === 'fixed') { el._secObs = io; io.observe(el); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 
